@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management CRUD App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <h1 class="navbar-title">📚 Student Management System</h1>
+            <p class="navbar-subtitle">Manage student records with ease</p>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Left Section: Form -->
+        <div class="form-section">
+            <h2>Student Form</h2>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-input" 
+                    placeholder="🔍 Search by name, ID, course, or semester..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <!-- Form Card -->
+            <form id="studentForm" class="form-card">
+                <div class="form-group">
+                    <label for="studentId">Student ID *</label>
+                    <input 
+                        type="text" 
+                        id="studentId" 
+                        placeholder="e.g., STU001" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input 
+                        type="text" 
+                        id="fullName" 
+                        placeholder="e.g., John Doe" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        placeholder="e.g., john@example.com" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone (10 digits) *</label>
+                    <input 
+                        type="tel" 
+                        id="phone" 
+                        placeholder="e.g., 1234567890" 
+                        maxlength="10" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="course">Course *</label>
+                    <select id="course" required>
+                        <option value="">Select a course</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Engineering">Engineering</option>
+                        <option value="Business">Business</option>
+                        <option value="Medicine">Medicine</option>
+                        <option value="Arts">Arts</option>
+                        <option value="Science">Science</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="semester">Semester *</label>
+                    <select id="semester" required>
+                        <option value="">Select semester</option>
+                        <option value="1">Semester 1</option>
+                        <option value="2">Semester 2</option>
+                        <option value="3">Semester 3</option>
+                        <option value="4">Semester 4</option>
+                        <option value="5">Semester 5</option>
+                        <option value="6">Semester 6</option>
+                        <option value="7">Semester 7</option>
+                        <option value="8">Semester 8</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address *</label>
+                    <textarea 
+                        id="address" 
+                        placeholder="e.g., 123 Main St, City, Country" 
+                        rows="3" 
+                        required
+                    ></textarea>
+                </div>
+
+                <!-- Error Message -->
+                <div id="errorMessage" class="message error-message"></div>
+
+                <!-- Success Message -->
+                <div id="successMessage" class="message success-message"></div>
+
+                <!-- Form Buttons -->
+                <div class="form-buttons">
+                    <button type="submit" id="submitBtn" class="btn btn-primary">
+                        ➕ Add Student
+                    </button>
+                    <button type="reset" class="btn btn-secondary">
+                        🗑️ Clear Form
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Right Section: Table -->
+        <div class="table-section">
+            <h2>Student Records (<span id="studentCount">0</span>)</h2>
+
+            <!-- Loading Indicator -->
+            <div id="loadingIndicator" class="loading-spinner">
+                <p>Loading students...</p>
+            </div>
+
+            <!-- Students Table -->
+            <div id="tableContainer" class="table-responsive" style="display: none;">
+                <table class="students-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Course</th>
+                            <th>Semester</th>
+                            <th>Address</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTableBody">
+                        <tr>
+                            <td colspan="8" style="text-align: center; padding: 20px;">No students found</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-state">
+                <p>📭 No students added yet. Add your first student using the form on the left!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Student Management System | Built with HTML, CSS, JavaScript & Supabase</p>
+    </footer>
+
+    <!-- Import app.js as ES module -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
